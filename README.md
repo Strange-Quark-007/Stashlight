@@ -40,7 +40,7 @@ Press **NUMPAD 5** to open the search menu (keybind can be changed in Minecraft'
 ## Requirements
 
 - [**Fabric API**](https://modrinth.com/mod/fabric-api)
-- [**oωo (owo-lib)**](https://modrinth.com/mod/owo-lib)
+- [**oωo (owo-lib)**](https://modrinth.com/mod/owo-lib) *(only required for Stashlight `< 2.0.0` / MC `≤ 26.2`)*
 
 ## License
 

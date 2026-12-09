@@ -32,7 +32,6 @@ import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jetbrains.annotations.Nullable;
-import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -62,8 +61,8 @@ public class Stashlight implements ClientModInitializer {
 
         searchKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.stashlight.search_menu",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_KP_5,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_NUMPAD5,
                 STASHLIGHT
         ));
 
