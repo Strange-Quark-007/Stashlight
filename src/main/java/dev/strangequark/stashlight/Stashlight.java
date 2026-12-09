@@ -57,7 +57,7 @@ public class Stashlight implements ClientModInitializer {
         UseBlockCallback.EVENT.register(this::onBlockUsed);
         ClientPlayerBlockBreakEvents.AFTER.register(this::onBlockBreak);
         ScreenEvents.AFTER_INIT.register(this::onScreenInit);
-        LevelRenderEvents.AFTER_TRANSLUCENT_FEATURES.register(HighlightRenderer::render);
+        LevelRenderEvents.COLLECT_SUBMITS.register(HighlightRenderer::render);
 
         searchKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.stashlight.search_menu",

@@ -2,11 +2,11 @@ package dev.strangequark.stashlight.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.strangequark.stashlight.model.HighlightPos;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.world.phys.Vec3;
 
 public final class HighlightRenderer {
-    public static void render(LevelRenderContext context) {
+    public static void render(LevelSubmitContext context) {
         HighlightManager.removeExpired();
 
         Vec3 cam = context.levelState().cameraRenderState.pos;

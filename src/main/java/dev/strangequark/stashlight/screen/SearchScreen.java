@@ -175,21 +175,21 @@ public class SearchScreen extends Screen {
     // --- Rendering ---
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         graphics.blurBeforeThisStratum();
         graphics.fillGradient(panelX, panelY, panelX + panelWidth, panelY + panelHeight, PANEL_BG_TOP, PANEL_BG_BOTTOM);
         graphics.outline(gridX, gridY, gridWidth, gridHeight, GRID_BORDER);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         if (pendingQuery != null && System.currentTimeMillis() - lastQueryChangeTime >= DEBOUNCE_MS) {
             refreshGrid();
             pendingQuery = null;
         }
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+        super.extractRenderState(graphics);
         graphics.centeredText(this.font, this.title, panelX + panelWidth / 2, panelY + PADDING, 0xFFFFFFFF);
-        itemGrid.render(graphics, this.font, mouseX, mouseY);
+        itemGrid.render(graphics, this.font, graphics.mouseX(), graphics.mouseY());
     }
 
     @Override
